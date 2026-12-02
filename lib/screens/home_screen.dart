@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dizon_mobprog/constants.dart';
 import 'package:dizon_mobprog/screens/newsfeed_screen.dart';
 import 'package:dizon_mobprog/screens/notification_screen.dart';
+import 'package:dizon_mobprog/screens/profile_screen.dart';
 import 'package:dizon_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<String> _appBarTitles = [
     _appName,
     'Notifications',
-    'Profile',
+    'Evan Dizon',
   ];
 
   void _onTappedBar(int value) {
@@ -61,31 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 36,
-                  backgroundColor: appLightPrimary,
-                  child: Icon(Icons.person, size: 38, color: appDarkPrimary),
-                ),
-                SizedBox(height: 12),
-                CustomText(
-                  text: 'Evan Dizon',
-                  fontSize: 20,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-                SizedBox(height: 4),
-                CustomText(
-                  text: '$_appName Member • ID: 2024-1009856',
-                  fontSize: 13,
-                  color: Colors.grey,
-                ),
-              ],
-            ),
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

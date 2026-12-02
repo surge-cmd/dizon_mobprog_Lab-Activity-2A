@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dizon_mobprog/screens/home_screen.dart';
 import 'package:dizon_mobprog/screens/newsfeed_screen.dart';
 import 'package:dizon_mobprog/screens/notification_screen.dart';
+import 'package:dizon_mobprog/screens/profile_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -35,6 +36,7 @@ class MainApp extends StatelessWidget {
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/notifications": (context) => const NotificationScreen(),
+            "/profile": (context) => const ProfileScreen(),
             "/home": (context) => const HomeScreen(),
           },
         );
