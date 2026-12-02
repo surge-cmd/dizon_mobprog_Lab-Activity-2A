@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:dizon_mobprog/widgets/newsfeed_card.dart';
+import 'package:dizon_mobprog/widgets/post_card.dart';
 
 class PostItem {
   final String userName;
@@ -9,6 +9,7 @@ class PostItem {
   final bool hasImage;
   final bool showImagePlaceholder;
   final String? imagePath;
+  final String? avatarImage;
 
   const PostItem({
     required this.userName,
@@ -18,6 +19,7 @@ class PostItem {
     this.hasImage = false,
     this.showImagePlaceholder = false,
     this.imagePath = 'assets/images/iron_man.jpg',
+    this.avatarImage,
   });
 }
 
@@ -32,6 +34,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 10,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Steve',
     ),
     PostItem(
       userName: 'Tony Stark',
@@ -41,30 +44,34 @@ class NewsfeedScreen extends StatelessWidget {
       hasImage: true,
       showImagePlaceholder: false,
       imagePath: 'assets/images/iron_man.jpg',
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Tony',
     ),
     PostItem(
-      userName: 'Ivan Dizon',
-      postContent: 'Testing our PulseFeed modular layout and list widgets. #MobileProg',
+      userName: 'Evan Dizon',
+      postContent: 'Random STuff. #MobileProg',
       date: 'November 25, 2026',
       numOfLikes: 48,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: '',
     ),
     PostItem(
-      userName: 'Kim Bailey Bozela',
-      postContent: 'Designing clean UI components and layouts today! #UIDesign',
+      userName: 'Kim Hailey Ozela',
+      postContent: 'Miss ko na siya! #aray',
       date: 'November 24, 2026',
       numOfLikes: 124,
       hasImage: false,
       showImagePlaceholder: true,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Kim',
     ),
     PostItem(
-      userName: 'BenedicK Pascual',
-      postContent: 'Git commits and component refactoring done for the sprint. #DevLog',
+      userName: 'Benedict Pascua',
+      postContent: 'I wuv pwogwamming. #DevLog',
       date: 'November 23, 2026',
       numOfLikes: 67,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: '',
     ),
     PostItem(
       userName: 'Bruce Banner',
@@ -73,6 +80,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 215,
       hasImage: false,
       showImagePlaceholder: true,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Bruce',
     ),
     PostItem(
       userName: 'Natasha Romanoff',
@@ -81,6 +89,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 389,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Natasha',
     ),
     PostItem(
       userName: 'Peter Parker',
@@ -89,6 +98,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 512,
       hasImage: false,
       showImagePlaceholder: true,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Peter',
     ),
     PostItem(
       userName: 'Wanda Maximoff',
@@ -97,6 +107,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 294,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Wanda',
     ),
     PostItem(
       userName: 'Sam Wilson',
@@ -105,6 +116,7 @@ class NewsfeedScreen extends StatelessWidget {
       numOfLikes: 176,
       hasImage: false,
       showImagePlaceholder: false,
+      avatarImage: '',
     ),
   ];
 
@@ -114,7 +126,7 @@ class NewsfeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final item = _posts[index];
-        return NewsfeedCard(
+        return PostCard(
           userName: item.userName,
           postContent: item.postContent,
           date: item.date,
@@ -122,6 +134,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: item.hasImage,
           showImagePlaceholder: item.showImagePlaceholder,
           imagePath: item.imagePath,
+          avatarImage: item.avatarImage,
         );
       },
     );
