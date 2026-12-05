@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dizon_mobprog/constants.dart';
+import 'package:dizon_mobprog/screens/detail_screen.dart';
 import 'package:dizon_mobprog/widgets/custom_text.dart';
 
 class CustomInfo extends StatelessWidget {
@@ -9,79 +10,65 @@ class CustomInfo extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
-    this.labelPrefix = 'Post: ',
-    this.timeAgo = '',
-    this.isUnread = false,
-    this.avatarImage = '',
-    this.leadingIcon,
+    this.avatarImage,
+    this.icon = const Icon(Icons.person),
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.imageUrl = '',
   });
 
+  final String? avatarImage;
   final String name;
   final String post;
   final String description;
-  final String labelPrefix;
-  final String timeAgo;
-  final bool isUnread;
-  final String avatarImage;
-  final IconData? leadingIcon;
+  final Icon icon;
+  final String date;
+  final int numOfLikes;
+  final bool atProfiles;
+  final String imageUrl;
 
   bool _isNetworkUrl(String path) {
     final lower = path.trim().toLowerCase();
     return lower.startsWith('http://') || lower.startsWith('https://');
   }
 
-  Widget _buildLeadingAvatar() {
-    final trimmed = avatarImage.trim();
+  Widget _buildAvatar() {
+    final trimmed = avatarImage?.trim() ?? '';
     if (trimmed.isEmpty) {
       return CircleAvatar(
-        radius: ScreenUtil().setSp(18),
-        backgroundColor: appLightPrimary.withValues(alpha: 0.35),
-        child: Icon(
-          leadingIcon ?? Icons.notifications_active,
-          size: ScreenUtil().setSp(18),
-          color: appPrimary,
-        ),
+        radius: ScreenUtil().setSp(25),
+        backgroundColor: Colors.grey[200],
+        child: icon,
       );
     }
 
     if (_isNetworkUrl(trimmed)) {
       return CircleAvatar(
-        radius: ScreenUtil().setSp(18),
-        backgroundColor: appLightPrimary.withValues(alpha: 0.35),
+        radius: ScreenUtil().setSp(25),
+        backgroundColor: Colors.grey[200],
         child: ClipOval(
           child: Image.network(
             trimmed,
-            width: ScreenUtil().setSp(36),
-            height: ScreenUtil().setSp(36),
+            width: ScreenUtil().setSp(50),
+            height: ScreenUtil().setSp(50),
             fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return Icon(
-                leadingIcon ?? Icons.person,
-                size: ScreenUtil().setSp(18),
-                color: appDarkPrimary,
-              );
-            },
+            errorBuilder: (context, error, stackTrace) => icon,
           ),
         ),
       );
     }
 
     return CircleAvatar(
-      radius: ScreenUtil().setSp(18),
-      backgroundColor: appLightPrimary.withValues(alpha: 0.35),
+      radius: ScreenUtil().setSp(25),
+      backgroundColor: Colors.grey[200],
       child: ClipOval(
         child: Image.asset(
           trimmed,
-          width: ScreenUtil().setSp(36),
-          height: ScreenUtil().setSp(36),
+          width: ScreenUtil().setSp(50),
+          height: ScreenUtil().setSp(50),
           fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return Icon(
-              leadingIcon ?? Icons.person,
-              size: ScreenUtil().setSp(18),
-              color: appDarkPrimary,
-            );
-          },
+          errorBuilder: (context, error, stackTrace) => icon,
         ),
       ),
     );
@@ -90,54 +77,64 @@ class CustomInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: isUnread ? appLightPrimary.withValues(alpha: 0.14) : Colors.white,
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildLeadingAvatar(),
-          SizedBox(width: ScreenUtil().setSp(10)),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(16),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
-                ),
-                SizedBox(height: ScreenUtil().setHeight(2)),
-                CustomText(
-                  text: '$labelPrefix$post',
-                  fontSize: ScreenUtil().setSp(13),
-                  color: appDarkPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: ScreenUtil().setHeight(2)),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey[800]!,
-                  fontStyle: FontStyle.italic,
-                ),
-                if (timeAgo.isNotEmpty) ...[
-                  SizedBox(height: ScreenUtil().setHeight(3)),
-                  CustomText(
-                    text: timeAgo,
-                    fontSize: ScreenUtil().setSp(10),
-                    color: Colors.grey[600]!,
+      child: InkWell(
+        onTap: () {
+          (atProfiles)
+              ? debugPrint('Navigating to profile of $name')
+              : Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      userName: name,
+                      postContent: post,
+                      date: date,
+                      numOfLikes: numOfLikes,
+                      imageUrl: imageUrl,
+                      profileImageUrl: avatarImage ?? '',
+                    ),
                   ),
+                );
+        },
+        child: Row(
+          children: [
+            _buildAvatar(),
+            SizedBox(width: ScreenUtil().setSp(10)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: fbDarkPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomText(
+                    text: 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: fbDarkPrimary,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: fbDarkPrimary,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  if (date.isNotEmpty) ...[
+                    SizedBox(height: ScreenUtil().setHeight(4)),
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          Icon(
-            Icons.more_horiz,
-            color: Colors.grey[700],
-            size: ScreenUtil().setSp(18),
-          ),
-        ],
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
